@@ -1,18 +1,7 @@
 name: Update Data & Deploy Pages
 
 on:
-  schedule:
-    - cron: '0 8 */3 * *'  # 每 3 天 UTC 8:00
   workflow_dispatch:
-  push:
-    branches: [dev]
-    paths:
-      - 'data/**'
-      - 'web/**'
-      - 'scripts/**'
-      # scripts/susfs_fixes/ 是构建期由 build.yml 调用的补丁修复脚本，与版本数据抓取无关
-      - '!scripts/susfs_fixes/**'
-
 permissions:
   contents: write
   pages: write
